@@ -1,0 +1,134 @@
+# Conception de l'espace famille Motamii
+
+Statut : proposition de conception, non déployée
+Date : 22 décembre 2026
+
+## 1. Objectif
+
+Permettre à un foyer de gérer les liens familiaux et les autorisations de compte depuis Motamii Account, tout en conservant une identité unique dans Supabase Auth.
+
+L'espace famille ne doit pas donner automatiquement accès aux messages, fichiers, projets, îles ou autres contenus privés des membres.
+
+## 2. Rôles proposés
+
+Les rôles sont attribués côté serveur et ne sont jamais modifiables directement par un membre.
+
+- `guardian` : responsable familial autorisé à gérer les paramètres familiaux et les demandes de consentement dans le périmètre prévu.
+- `child` : membre mineur dont certaines autorisations peuvent être soumises à un consentement parental.
+- `adult_member` : membre adulte sans pouvoir de responsable.
+- `pending` : statut d'adhésion en attente ; ce n'est pas un rôle d'autorisation.
+
+Le créateur d'une famille ne devient pas automatiquement responsable parental vérifié. La création d'un foyer et la preuve de l'autorité parentale sont deux étapes distinctes. Les procédures de vérification devront être définies avant la mise en service.
+
+## 3. Scénarios
+
+### Création d'une famille
+
+1. Un compte authentifié demande la création d'un espace familial.
+2. Le serveur crée le foyer et une adhésion en attente de qualification.
+3. Le compte ne reçoit pas de pouvoirs parentaux tant que le parcours de validation approprié n'est pas terminé.
+4. Les règles de validation et les limites de familles par compte restent à décider.
+
+### Invitation d'un membre
+
+1. Un responsable autorisé crée une invitation depuis une fonction serveur.
+2. Le serveur génère un jeton aléatoire à usage unique ; seule son empreinte est conservée en base.
+3. L'invitation contient une date d'expiration, un rôle demandé et un état.
+4. Le destinataire doit s'authentifier avec son propre compte et accepter explicitement.
+5. Le serveur vérifie l'expiration, l'usage, le rôle autorisé et les permissions de l'émetteur avant de créer l'adhésion.
+6. Une invitation révoquée ou consommée ne peut pas être réutilisée.
+
+Ne pas révéler si une adresse e-mail correspond déjà à un compte Motamii.
+
+### Consentement parental
+
+1. Une plateforme déclare une finalité précise et les fonctions concernées.
+2. Une demande est liée à un enfant, à un responsable admissible et à cette finalité.
+3. Le responsable reçoit une demande via un canal fiable et s'authentifie sur son propre compte.
+4. La décision est enregistrée côté serveur avec son horodatage, sa portée et son état.
+5. Un refus ou un retrait doit être pris en compte par les plateformes concernées.
+6. Un compte enfant ne peut ni s'accorder lui-même un consentement, ni transformer une demande en approbation.
+
+La table actuelle `motamii_safety_profiles` de World reste distincte jusqu'à ce qu'une migration de compatibilité soit conçue et testée. Ne pas déplacer ni recopier ses données dans cette étape.
+
+## 4. Modèle de données proposé
+
+### `motamii_families`
+
+- `id` uuid, clé primaire
+- `name` text, nom facultatif du foyer
+- `created_by` uuid, référence à `auth.users`
+- `created_at`, `updated_at`
+
+Aucune donnée d'adresse physique n'est nécessaire pour le fonctionnement de base.
+
+### `motamii_family_memberships`
+
+- `id` uuid, clé primaire
+- `family_id` uuid, référence à `motamii_families`
+- `user_id` uuid, référence à `auth.users`
+- `role` text : `guardian`, `child`, `adult_member`
+- `status` text : `pending`, `active`, `suspended`, `left`
+- `created_at`, `updated_at`
+
+Contrainte d'unicité recommandée sur `(family_id, user_id)`. Les transitions de rôle et de statut passent par des fonctions serveur contrôlées et journalisées.
+
+### `motamii_family_invitations`
+
+- `id` uuid, clé primaire
+- `family_id` uuid, référence au foyer
+- `created_by` uuid, compte émetteur
+- `token_hash` text unique
+- `intended_role` text, rôle proposé et validé côté serveur
+- `expires_at`, `consumed_at`, `revoked_at`
+- `created_at`
+
+Ne pas stocker le jeton brut, ni l'exposer dans les journaux.
+
+### `motamii_parental_consents`
+
+- `id` uuid, clé primaire
+- `family_id` uuid
+- `child_user_id` uuid
+- `guardian_user_id` uuid
+- `platform_id` text
+- `purpose_code` text
+- `status` text : `pending`, `granted`, `denied`, `withdrawn`, `expired`
+- `requested_at`, `decided_at`, `expires_at`
+- `policy_version` text
+
+Conserver uniquement les éléments nécessaires à la preuve de décision. Éviter les documents d'identité ou informations sensibles non indispensables.
+
+### `motamii_family_platform_permissions`
+
+À envisager seulement si les autorisations par plateforme ne sont pas correctement représentées par les consentements. Cette table ne doit pas devenir un mécanisme général d'accès aux données privées.
+
+Champs possibles : `family_id`, `user_id`, `platform_id`, `permission_code`, `status`, `updated_at`.
+
+## 5. Règles RLS et serveur
+
+- RLS activé sur chaque table.
+- Les membres actifs peuvent uniquement lire les informations familiales strictement nécessaires à leur participation.
+- Un membre ne peut pas s'ajouter à une famille, modifier son rôle, ni activer son propre consentement par une requête directe.
+- Seules des fonctions serveur à privilèges limités peuvent accepter une invitation, changer un rôle ou enregistrer une décision parentale.
+- Chaque fonction vérifie l'identité appelante, l'appartenance active, le rôle, la portée et l'état courant.
+- Les fonctions sensibles empêchent les appels croisés entre familles et les changements de rôle par auto-attribution.
+- Les données d'un enfant ne sont visibles par un responsable que dans le périmètre familial autorisé ; aucun accès automatique aux contenus privés des applications.
+- Les politiques et fonctions doivent être testées avec des comptes de rôles différents, y compris les tentatives d'accès non autorisées.
+
+## 6. Décisions à prendre avant migration
+
+1. Un compte peut-il appartenir à plusieurs familles ?
+2. Un foyer peut-il avoir plusieurs responsables ?
+3. Comment établir qu'un responsable est réellement autorisé à donner un consentement parental ?
+4. Quels services Motamii exigent un consentement, et pour quelles fonctions précises ?
+5. Comment gérer un désaccord, une séparation, le départ d'un membre ou la révocation d'un responsable ?
+6. Quelle durée de conservation appliquer aux invitations et preuves de consentement ?
+
+## 7. Hors périmètre de cette proposition
+
+- Aucun changement des tables Supabase de production.
+- Aucun changement du système Auth existant.
+- Aucun déplacement des comptes ou fichiers Motamii Files.
+- Aucun accès transversal aux contenus privés des plateformes.
+- Aucune approbation parentale fondée uniquement sur une case cochée par l'enfant.
