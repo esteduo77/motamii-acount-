@@ -47,7 +47,7 @@ Ne pas révéler si une adresse e-mail correspond déjà à un compte Motamii. L
 2. Une demande est liée à un enfant, à un responsable admissible et à cette finalité, dans une famille déterminée. Plusieurs responsables peuvent exister dans ce foyer ; l'identité du responsable ayant pris chaque décision est conservée.
 3. Le responsable reçoit une demande via un canal fiable et s'authentifie sur son propre compte.
 4. La décision est enregistrée côté serveur avec son horodatage, sa portée et son état.
-5. Un refus ou un retrait doit être pris en compte par les plateformes concernées.
+5. Un refus ou un retrait doit être pris en compte par les plateformes concernées. Après validation du retrait côté serveur, les fonctions dépendant de ce consentement sont bloquées sans délai ; le retrait ne déclenche pas à lui seul la suppression des données de l'utilisateur.
 6. Un compte enfant ne peut ni s'accorder lui-même un consentement, ni transformer une demande en approbation.
 
 La table actuelle `motamii_safety_profiles` de World reste distincte jusqu'à ce qu'une migration de compatibilité soit conçue et testée. Ne pas déplacer ni recopier ses données dans cette étape.
@@ -123,7 +123,7 @@ Champs possibles : `family_id`, `user_id`, `platform_id`, `permission_code`, `st
 2. Un foyer peut-il avoir plusieurs responsables ? **Oui, décision prise.**
 3. **Principe décidé :** invitation, acceptation avec le compte personnel authentifié, puis vérification supplémentaire avant activation des pouvoirs parentaux. La méthode concrète de vérification reste à définir.
 4. **Plateformes retenues pour le premier périmètre :** Motamii World, Motamii Studio et Motamii Files. Les finalités et fonctions précises nécessitant un consentement devront être définies séparément pour chaque plateforme.
-5. Comment gérer un désaccord, une séparation, le départ d'un membre ou la révocation d'un responsable ?
+5. **Retrait du consentement :** dès qu'un retrait est validé côté serveur, les plateformes concernées doivent bloquer sans délai les fonctions qui exigent ce consentement. Les données de l'utilisateur ne sont pas supprimées du seul fait du retrait ; leur conservation et les autres droits restent soumis aux règles propres à la plateforme et aux obligations applicables. Comment gérer un désaccord, une séparation, le départ d'un membre ou la révocation d'un responsable reste à définir.
 6. Quelle durée de conservation appliquer aux invitations et preuves de consentement ?
 
 ## 7. Premier périmètre de plateformes
