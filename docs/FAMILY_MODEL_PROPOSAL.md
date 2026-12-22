@@ -27,7 +27,8 @@ Le créateur d'une famille ne devient pas automatiquement responsable parental v
 1. Un compte authentifié demande la création d'un espace familial.
 2. Le serveur crée le foyer et une adhésion en attente de qualification.
 3. Le compte ne reçoit pas de pouvoirs parentaux tant que le parcours de validation approprié n'est pas terminé.
-4. Les règles de validation et les limites de familles par compte restent à décider.
+4. Un compte Motamii peut appartenir à plusieurs familles distinctes. Chaque adhésion est indépendante et identifiée par le couple `(family_id, user_id)`.
+5. Les règles de validation et les limites de familles par compte restent à décider.
 
 ### Invitation d'un membre
 
@@ -43,7 +44,7 @@ Ne pas révéler si une adresse e-mail correspond déjà à un compte Motamii.
 ### Consentement parental
 
 1. Une plateforme déclare une finalité précise et les fonctions concernées.
-2. Une demande est liée à un enfant, à un responsable admissible et à cette finalité.
+2. Une demande est liée à un enfant, à un responsable admissible et à cette finalité, dans une famille déterminée.
 3. Le responsable reçoit une demande via un canal fiable et s'authentifie sur son propre compte.
 4. La décision est enregistrée côté serveur avec son horodatage, sa portée et son état.
 5. Un refus ou un retrait doit être pris en compte par les plateformes concernées.
@@ -71,7 +72,7 @@ Aucune donnée d'adresse physique n'est nécessaire pour le fonctionnement de ba
 - `status` text : `pending`, `active`, `suspended`, `left`
 - `created_at`, `updated_at`
 
-Contrainte d'unicité recommandée sur `(family_id, user_id)`. Les transitions de rôle et de statut passent par des fonctions serveur contrôlées et journalisées.
+Contrainte d'unicité sur `(family_id, user_id)`, et non sur `user_id` seul : un compte peut donc avoir une adhésion dans plusieurs familles, sans doublon dans un même foyer. Les transitions de rôle et de statut passent par des fonctions serveur contrôlées et journalisées.
 
 ### `motamii_family_invitations`
 
@@ -97,7 +98,7 @@ Ne pas stocker le jeton brut, ni l'exposer dans les journaux.
 - `requested_at`, `decided_at`, `expires_at`
 - `policy_version` text
 
-Conserver uniquement les éléments nécessaires à la preuve de décision. Éviter les documents d'identité ou informations sensibles non indispensables.
+Conserver uniquement les éléments nécessaires à la preuve de décision. Éviter les documents d'identité ou informations sensibles non indispensables. Les références à l'enfant et au responsable doivent être vérifiées comme appartenant à la famille concernée et être cohérentes avec leurs rôles actifs.
 
 ### `motamii_family_platform_permissions`
 
@@ -111,14 +112,14 @@ Champs possibles : `family_id`, `user_id`, `platform_id`, `permission_code`, `st
 - Les membres actifs peuvent uniquement lire les informations familiales strictement nécessaires à leur participation.
 - Un membre ne peut pas s'ajouter à une famille, modifier son rôle, ni activer son propre consentement par une requête directe.
 - Seules des fonctions serveur à privilèges limités peuvent accepter une invitation, changer un rôle ou enregistrer une décision parentale.
-- Chaque fonction vérifie l'identité appelante, l'appartenance active, le rôle, la portée et l'état courant.
+- Chaque fonction vérifie l'identité appelante, l'appartenance active à la famille concernée, le rôle, la portée et l'état courant.
 - Les fonctions sensibles empêchent les appels croisés entre familles et les changements de rôle par auto-attribution.
 - Les données d'un enfant ne sont visibles par un responsable que dans le périmètre familial autorisé ; aucun accès automatique aux contenus privés des applications.
-- Les politiques et fonctions doivent être testées avec des comptes de rôles différents, y compris les tentatives d'accès non autorisées.
+- Les politiques et fonctions doivent être testées avec des comptes de rôles différents, y compris les tentatives d'accès non autorisées et les comptes appartenant à plusieurs familles.
 
 ## 6. Décisions à prendre avant migration
 
-1. Un compte peut-il appartenir à plusieurs familles ?
+1. Un compte peut-il appartenir à plusieurs familles ? **Oui, décision prise.**
 2. Un foyer peut-il avoir plusieurs responsables ?
 3. Comment établir qu'un responsable est réellement autorisé à donner un consentement parental ?
 4. Quels services Motamii exigent un consentement, et pour quelles fonctions précises ?
