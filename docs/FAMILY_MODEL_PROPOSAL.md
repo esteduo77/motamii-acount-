@@ -122,11 +122,21 @@ Champs possibles : `family_id`, `user_id`, `platform_id`, `permission_code`, `st
 1. Un compte peut-il appartenir à plusieurs familles ? **Oui, décision prise.**
 2. Un foyer peut-il avoir plusieurs responsables ? **Oui, décision prise.**
 3. **Principe décidé :** invitation, acceptation avec le compte personnel authentifié, puis vérification supplémentaire avant activation des pouvoirs parentaux. La méthode concrète de vérification reste à définir.
-4. Quels services Motamii exigent un consentement, et pour quelles fonctions précises ?
+4. **Plateformes retenues pour le premier périmètre :** Motamii World, Motamii Studio et Motamii Files. Les finalités et fonctions précises nécessitant un consentement devront être définies séparément pour chaque plateforme.
 5. Comment gérer un désaccord, une séparation, le départ d'un membre ou la révocation d'un responsable ?
 6. Quelle durée de conservation appliquer aux invitations et preuves de consentement ?
 
-## 7. Hors périmètre de cette proposition
+## 7. Premier périmètre de plateformes
+
+Le système central de consentement de Motamii Account commencera avec trois plateformes :
+
+- **Motamii World** : définir les fonctions nécessitant une autorisation parentale, sans modifier les règles propres au jeu dans cette étape.
+- **Motamii Studio** : définir les fonctions nécessitant une autorisation parentale, notamment celles qui impliquent des capacités ou usages sensibles.
+- **Motamii Files** : définir les fonctions nécessitant une autorisation parentale, notamment les fonctions de partage et de gestion familiale sensibles.
+
+Chaque plateforme conserve ses propres règles métier. Motamii Account centralise les décisions et leur statut, mais un consentement pour une plateforme ou une finalité ne vaut pas consentement général pour les autres. Aucune intégration ni modification de production n'est effectuée par cette décision.
+
+## 8. Hors périmètre de cette proposition
 
 - Aucun changement des tables Supabase de production.
 - Aucun changement du système Auth existant.
