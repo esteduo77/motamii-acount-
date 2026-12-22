@@ -18,7 +18,7 @@ Les rôles sont attribués côté serveur et ne sont jamais modifiables directem
 - `adult_member` : membre adulte sans pouvoir de responsable.
 - `pending` : statut d'adhésion en attente ; ce n'est pas un rôle d'autorisation.
 
-Le créateur d'une famille ne devient pas automatiquement responsable parental vérifié. La création d'un foyer et la preuve de l'autorité parentale sont deux étapes distinctes. Les procédures de vérification devront être définies avant la mise en service.
+Le créateur d'une famille ne devient pas automatiquement responsable parental vérifié. La création d'un foyer et la preuve de l'autorité parentale sont deux étapes distinctes. Un futur responsable est invité, accepte avec son propre compte authentifié, puis passe une vérification supplémentaire avant de recevoir le rôle `guardian` et les autorisations parentales. L'invitation et la connexion au compte ne suffisent donc pas, à elles seules, à prouver l'autorité parentale. La méthode exacte de vérification reste à définir avant la mise en service.
 
 ## 3. Scénarios
 
@@ -39,7 +39,7 @@ Le créateur d'une famille ne devient pas automatiquement responsable parental v
 5. Le serveur vérifie l'expiration, l'usage, le rôle autorisé et les permissions de l'émetteur avant de créer l'adhésion.
 6. Une invitation révoquée ou consommée ne peut pas être réutilisée.
 
-Ne pas révéler si une adresse e-mail correspond déjà à un compte Motamii.
+Ne pas révéler si une adresse e-mail correspond déjà à un compte Motamii. Lorsqu'une invitation vise le rôle `guardian`, l'acceptation crée uniquement une demande de validation : les pouvoirs de responsable restent désactivés jusqu'à la vérification supplémentaire.
 
 ### Consentement parental
 
@@ -121,7 +121,7 @@ Champs possibles : `family_id`, `user_id`, `platform_id`, `permission_code`, `st
 
 1. Un compte peut-il appartenir à plusieurs familles ? **Oui, décision prise.**
 2. Un foyer peut-il avoir plusieurs responsables ? **Oui, décision prise.**
-3. Comment établir qu'un responsable est réellement autorisé à donner un consentement parental ?
+3. **Principe décidé :** invitation, acceptation avec le compte personnel authentifié, puis vérification supplémentaire avant activation des pouvoirs parentaux. La méthode concrète de vérification reste à définir.
 4. Quels services Motamii exigent un consentement, et pour quelles fonctions précises ?
 5. Comment gérer un désaccord, une séparation, le départ d'un membre ou la révocation d'un responsable ?
 6. Quelle durée de conservation appliquer aux invitations et preuves de consentement ?
