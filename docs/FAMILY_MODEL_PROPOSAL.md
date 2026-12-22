@@ -28,7 +28,7 @@ Le créateur d'une famille ne devient pas automatiquement responsable parental v
 2. Le serveur crée le foyer et une adhésion en attente de qualification.
 3. Le compte ne reçoit pas de pouvoirs parentaux tant que le parcours de validation approprié n'est pas terminé.
 4. Un compte Motamii peut appartenir à plusieurs familles distinctes. Chaque adhésion est indépendante et identifiée par le couple `(family_id, user_id)`.
-5. Les règles de validation et les limites de familles par compte restent à décider.
+5. Les règles de validation et les limites de familles par compte restent à décider. Un même foyer peut avoir plusieurs responsables (`guardian`) actifs ; chaque responsable doit être validé séparément.
 
 ### Invitation d'un membre
 
@@ -44,7 +44,7 @@ Ne pas révéler si une adresse e-mail correspond déjà à un compte Motamii.
 ### Consentement parental
 
 1. Une plateforme déclare une finalité précise et les fonctions concernées.
-2. Une demande est liée à un enfant, à un responsable admissible et à cette finalité, dans une famille déterminée.
+2. Une demande est liée à un enfant, à un responsable admissible et à cette finalité, dans une famille déterminée. Plusieurs responsables peuvent exister dans ce foyer ; l'identité du responsable ayant pris chaque décision est conservée.
 3. Le responsable reçoit une demande via un canal fiable et s'authentifie sur son propre compte.
 4. La décision est enregistrée côté serveur avec son horodatage, sa portée et son état.
 5. Un refus ou un retrait doit être pris en compte par les plateformes concernées.
@@ -98,7 +98,7 @@ Ne pas stocker le jeton brut, ni l'exposer dans les journaux.
 - `requested_at`, `decided_at`, `expires_at`
 - `policy_version` text
 
-Conserver uniquement les éléments nécessaires à la preuve de décision. Éviter les documents d'identité ou informations sensibles non indispensables. Les références à l'enfant et au responsable doivent être vérifiées comme appartenant à la famille concernée et être cohérentes avec leurs rôles actifs.
+Conserver uniquement les éléments nécessaires à la preuve de décision. Éviter les documents d'identité ou informations sensibles non indispensables. Les références à l'enfant et au responsable doivent être vérifiées comme appartenant à la famille concernée et être cohérentes avec leurs rôles actifs. La présence de plusieurs responsables ne signifie pas qu'un responsable peut agir au nom d'un autre ; chaque décision est attribuée au compte qui l'a effectivement prise.
 
 ### `motamii_family_platform_permissions`
 
@@ -120,7 +120,7 @@ Champs possibles : `family_id`, `user_id`, `platform_id`, `permission_code`, `st
 ## 6. Décisions à prendre avant migration
 
 1. Un compte peut-il appartenir à plusieurs familles ? **Oui, décision prise.**
-2. Un foyer peut-il avoir plusieurs responsables ?
+2. Un foyer peut-il avoir plusieurs responsables ? **Oui, décision prise.**
 3. Comment établir qu'un responsable est réellement autorisé à donner un consentement parental ?
 4. Quels services Motamii exigent un consentement, et pour quelles fonctions précises ?
 5. Comment gérer un désaccord, une séparation, le départ d'un membre ou la révocation d'un responsable ?
