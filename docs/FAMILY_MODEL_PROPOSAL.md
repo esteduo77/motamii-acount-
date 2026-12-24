@@ -212,3 +212,7 @@ Les membres actifs de la famille peuvent voir quels membres ont ajouté chaque r
 ## 24. Accusés de lecture : décision validée
 
 Afficher « Lu par… » sous les messages du chat familial pour indiquer quels membres les ont lus. Les informations sont accessibles uniquement aux membres actifs de la famille concernée. Définir les modalités de lecture et de conservation avant mise en service.
+
+## 25. Messages épinglés : décision validée
+
+Le chat familial ne proposera pas de fonction d'épinglage des messages en haut de la conversation.
