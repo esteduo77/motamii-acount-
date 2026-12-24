@@ -156,3 +156,9 @@ Si un responsable parental retire son consentement pour un enfant et une finalit
 ## 11. Tableau de bord familial unique : décision validée
 
 Motamii Account regroupera dans un tableau de bord familial unique les paramètres et autorisations de Motamii World, Motamii Studio et Motamii Files. Chaque plateforme conserve ses règles et ses autorisations propres. Les responsables validés peuvent consulter les membres, gérer les invitations et les autorisations dans leur périmètre et consulter l'historique des décisions. L'enfant peut consulter ses propres autorisations et les explications adaptées à son âge, sans accès automatique aux données privées des autres membres.
+
+## 12. Deux vues du tableau de bord : décision validée
+
+- Vue responsable : gestion des membres, invitations, autorisations par plateforme, notifications et historique des décisions dans le périmètre autorisé.
+- Vue enfant : consultation de ses propres autorisations, explications adaptées à son âge et possibilité de demander une nouvelle autorisation, sans pouvoir l'approuver soi-même.
+- Les deux vues appartiennent au même tableau de bord Motamii Account ; les droits sont vérifiés côté serveur, indépendamment de l'affichage.
