@@ -249,6 +249,14 @@ familySelect.addEventListener('change',()=>{renderLeave();leaveStatus.textConten
 renderLeave();
 
 const familyHistory={a:[],b:[]};
+const familyHistoryStorageKey='motamii-family-history-v1';
+try{
+ const saved=JSON.parse(localStorage.getItem(familyHistoryStorageKey)||'{}');
+ Object.keys(familyHistory).forEach(f=>{if(Array.isArray(saved[f]))familyHistory[f]=saved[f].filter(event=>typeof event==='string').slice(0,200);});
+}catch(e){}
+function saveFamilyHistory(){
+ try{localStorage.setItem(familyHistoryStorageKey,JSON.stringify(familyHistory));}catch(e){}
+}
 const familyNotifications={a:[],b:[]};
 const notificationListStorageKey='motamii-family-notifications-v1';
 try{
@@ -297,7 +305,7 @@ function renderHistory(){
 }
 function recordEvent(family,message,category="members"){
  const event=new Date().toLocaleString('fr-FR')+' — '+message;
- familyHistory[family].unshift(event);if(notificationPreferences[family] && categoryPreferences[family][category]){familyNotifications[family].unshift({event,read:false,category});saveFamilyNotifications();}
+ familyHistory[family].unshift(event);familyHistory[family].splice(200);saveFamilyHistory();if(notificationPreferences[family] && categoryPreferences[family][category]){familyNotifications[family].unshift({event,read:false,category});saveFamilyNotifications();}
  renderHistory();renderNotifications();
 }
 familySelect.addEventListener('change',renderHistory);
