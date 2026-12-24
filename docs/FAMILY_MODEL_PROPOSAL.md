@@ -216,3 +216,7 @@ Afficher « Lu par… » sous les messages du chat familial pour indiquer quels 
 ## 25. Messages épinglés : décision validée
 
 Le chat familial ne proposera pas de fonction d'épinglage des messages en haut de la conversation.
+
+## 26. Notifications en sourdine : décision validée
+
+Chaque membre peut mettre en sourdine les notifications de nouveaux messages du chat familial, individuellement et sans perdre l'accès aux messages. Les notifications importantes liées aux autorisations parentales restent actives et distinctes du réglage du chat.
