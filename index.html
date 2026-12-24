@@ -33,6 +33,13 @@ contrast.addEventListener('change',()=>{applyTheme();try{localStorage.setItem('m
 const chatButton=document.getElementById('open-chat'),chatPreview=document.getElementById('chat-preview');
 const chatLog=document.getElementById('messages'),chatInput=document.getElementById('chat-text');
 const demoChats={a:[],b:[]};
+let replyTo=null;
+const replyNotice=document.createElement('p');replyNotice.className='muted';replyNotice.hidden=true;
+const replyCancel=document.createElement('button');replyCancel.type='button';replyCancel.textContent='Annuler la réponse';
+const replyText=document.createElement('span');replyNotice.append(replyText,' ',replyCancel);
+document.getElementById('chat-form').before(replyNotice);
+function clearReply(){replyTo=null;replyNotice.hidden=true;}
+replyCancel.addEventListener('click',clearReply);
 const chatFamily=document.createElement('select');
 chatFamily.id='chat-family';
 chatFamily.innerHTML='<option value="a">Famille exemple A</option><option value="b">Famille exemple B</option>';
@@ -42,16 +49,26 @@ function renderChat(){
   chatLog.replaceChildren();
   const messages=demoChats[chatFamily.value];
   if(!messages.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Aucun message pour le moment.';chatLog.appendChild(empty);}
-  messages.forEach(value=>{const msg=document.createElement('p');msg.className='bubble';msg.textContent=value;chatLog.appendChild(msg);});
+  messages.forEach((value,i)=>{
+    const msg=document.createElement('div');msg.className='bubble';
+    if(value.reply!==null && messages[value.reply]){const quote=document.createElement('p');quote.className='muted';quote.textContent='Réponse à : '+messages[value.reply].text;msg.appendChild(quote);}
+    const body=document.createElement('div');body.textContent=value.text;msg.appendChild(body);
+    const actions=document.createElement('div');actions.className='compose';
+    const reply=document.createElement('button');reply.type='button';reply.textContent='Répondre';
+    reply.addEventListener('click',()=>{replyTo=i;replyText.textContent='Réponse à : '+value.text;replyNotice.hidden=false;chatInput.focus();});
+    const react=document.createElement('button');react.type='button';react.textContent=value.reacted?'Retirer 👍':'Réagir 👍';react.setAttribute('aria-pressed',String(value.reacted));
+    react.addEventListener('click',()=>{value.reacted=!value.reacted;renderChat();});
+    actions.append(reply,react);msg.appendChild(actions);chatLog.appendChild(msg);
+  });
   chatLog.scrollTop=chatLog.scrollHeight;
 }
 chatButton.addEventListener('click',()=>{chatPreview.hidden=!chatPreview.hidden;chatButton.setAttribute('aria-expanded',String(!chatPreview.hidden));chatButton.textContent=chatPreview.hidden?'Ouvrir le chat':'Fermer le chat';if(!chatPreview.hidden){chatFamily.value=familySelect.value;renderChat();}});
-chatFamily.addEventListener('change',()=>{familySelect.value=chatFamily.value;chatInput.value='';renderMembers();renderChat();});
-document.getElementById('chat-form').addEventListener('submit',e=>{e.preventDefault();const value=chatInput.value.trim();if(!value)return;demoChats[chatFamily.value].push(value);renderChat();chatInput.value='';chatInput.focus();});
+chatFamily.addEventListener('change',()=>{familySelect.value=chatFamily.value;chatInput.value='';clearReply();renderMembers();renderChat();});
+document.getElementById('chat-form').addEventListener('submit',e=>{e.preventDefault();const value=chatInput.value.trim();if(!value)return;demoChats[chatFamily.value].push({text:value,reply:replyTo,reacted:false});clearReply();renderChat();chatInput.value='';chatInput.focus();});
 const membersButton=document.getElementById('open-members'),membersPreview=document.getElementById('members-preview'),familySelect=document.getElementById('family-select');
 const demoMembers={a:['Membre A — Responsable familial','Membre B — Enfant'],b:['Membre C — Responsable familial','Membre D — Enfant']};
 function renderMembers(){const list=document.getElementById('member-list');list.replaceChildren();demoMembers[familySelect.value].forEach(name=>{const li=document.createElement('li');li.textContent=name;list.appendChild(li);});}
-renderMembers();familySelect.addEventListener('change',()=>{renderMembers();chatFamily.value=familySelect.value;chatInput.value='';renderChat();});
+renderMembers();familySelect.addEventListener('change',()=>{renderMembers();chatFamily.value=familySelect.value;chatInput.value='';clearReply();renderChat();});
 membersButton.addEventListener('click',()=>{membersPreview.hidden=!membersPreview.hidden;membersButton.setAttribute('aria-expanded',String(!membersPreview.hidden));membersButton.textContent=membersPreview.hidden?'Voir les membres':'Fermer les membres';});
 
 const permissionButton=document.getElementById('open-permissions'),permissionPanel=document.getElementById('permissions-preview');
