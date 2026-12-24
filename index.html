@@ -55,16 +55,28 @@ renderMembers();familySelect.addEventListener('change',()=>{renderMembers();chat
 membersButton.addEventListener('click',()=>{membersPreview.hidden=!membersPreview.hidden;membersButton.setAttribute('aria-expanded',String(!membersPreview.hidden));membersButton.textContent=membersPreview.hidden?'Voir les membres':'Fermer les membres';});
 
 const permissionButton=document.getElementById('open-permissions'),permissionPanel=document.getElementById('permissions-preview');
-const permissionValues={a:{World:false,Studio:false,Files:false},b:{World:false,Studio:false,Files:false}};
+const permissionDetails={
+ World:{title:'Motamii World',description:'Jeu des îles flottantes et activités multijoueurs.',items:['Jouer en solo','Rejoindre des salons multijoueurs','Construire avec les joueurs du salon']},
+ Studio:{title:'Motamii Studio',description:'Création et modification de projets dans Studio.',items:['Créer des projets','Modifier des projets','Partager des projets']},
+ Files:{title:'Motamii Files',description:'Stockage et partage de fichiers Motamii.',items:['Consulter ses fichiers','Ajouter des fichiers','Partager des fichiers']}
+};
+function emptyPermissions(){return Object.fromEntries(Object.entries(permissionDetails).map(([app,detail])=>[app,Object.fromEntries(detail.items.map(item=>[item,false]))]));}
+const permissionValues={a:emptyPermissions(),b:emptyPermissions()};
 function renderPermissions(){
  const family=familySelect.value;
  document.getElementById('permission-family').textContent=familySelect.options[familySelect.selectedIndex].text;
  const area=document.getElementById('permission-options');area.replaceChildren();
- Object.keys(permissionValues[family]).forEach(platform=>{
-  const label=document.createElement('label'),input=document.createElement('input');
-  input.type='checkbox';input.checked=permissionValues[family][platform];
-  input.addEventListener('change',()=>{permissionValues[family][platform]=input.checked;});
-  label.append(input,document.createTextNode(' Autoriser Motamii '+platform));area.appendChild(label);
+ Object.entries(permissionDetails).forEach(([platform,detail])=>{
+  const card=document.createElement('article'),title=document.createElement('h3'),description=document.createElement('p');
+  card.style.marginTop='12px';title.textContent=detail.title;description.textContent=detail.description;
+  card.append(title,description);
+  detail.items.forEach(item=>{
+   const label=document.createElement('label'),input=document.createElement('input');
+   input.type='checkbox';input.checked=permissionValues[family][platform][item];
+   input.addEventListener('change',()=>{permissionValues[family][platform][item]=input.checked;});
+   label.append(input,document.createTextNode(' '+item));card.appendChild(label);
+  });
+  area.appendChild(card);
  });
 }
 permissionButton.addEventListener('click',()=>{permissionPanel.hidden=!permissionPanel.hidden;permissionButton.setAttribute('aria-expanded',String(!permissionPanel.hidden));permissionButton.textContent=permissionPanel.hidden?'Voir les autorisations':'Fermer les autorisations';renderPermissions();});
