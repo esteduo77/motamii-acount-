@@ -188,3 +188,7 @@ Chaque membre actif peut modifier ou supprimer ses propres messages dans le chat
 ## 18. Affichage des messages supprimés : décision validée
 
 Lorsqu'un membre supprime son propre message, afficher « Message supprimé » à sa place dans le chat familial. La politique de conservation technique éventuelle reste à définir avant mise en service.
+
+## 19. Affichage des messages modifiés : décision validée
+
+Après modification par son auteur, le message affiche son nouveau contenu sans mention « Modifié ». La mention « Message supprimé » reste affichée en cas de suppression.
