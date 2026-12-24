@@ -148,3 +148,7 @@ Chaque plateforme conserve ses propres règles métier. Motamii Account centrali
 
 - Une invitation est valable 7 jours, à usage unique et révocable par le responsable qui l'a émise. L'adhésion n'est activée qu'après acceptation explicite par le destinataire, sous réserve de la vérification supplémentaire requise pour un rôle parental.
 - Le départ d'une famille révoque immédiatement les accès familiaux à ce foyer. Le compte Motamii, les autres adhésions familiales et les créations et données personnelles restent intacts. Les consentements dépendant de cette adhésion doivent être réévalués avant de permettre les fonctions concernées.
+
+## 10. Désaccord entre responsables : décision validée
+
+Si un responsable parental retire son consentement pour un enfant et une finalité, la fonctionnalité concernée est bloquée même si un autre responsable l'avait autorisée. Le blocage reste en vigueur jusqu'à résolution du désaccord et validation des autorisations nécessaires. Les données et créations de l'enfant ne sont pas supprimées du seul fait de ce blocage. Les autres fonctionnalités et plateformes ne sont pas automatiquement affectées.
