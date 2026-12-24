@@ -166,3 +166,7 @@ Motamii Account regroupera dans un tableau de bord familial unique les paramètr
 ## 13. Vérification de l'autorité parentale : principe validé
 
 Le responsable crée son propre compte, demande le rattachement à l'enfant, puis une invitation et une confirmation sont effectuées. Une vérification supplémentaire de l'autorité parentale est requise avant activation des permissions. La méthode concrète reste à définir. Ne pas conserver inutilement de documents d'identité ; limiter la collecte et la conservation au strict nécessaire.
+
+## 14. Vérification manuelle initiale : décision validée
+
+La première version étudiera et mettra en place un parcours de vérification manuelle réservé aux personnes habilitées, avant toute automatisation. Une demande reste en attente jusqu'à son examen et sa validation ou son refus. Le demandeur est informé du résultat. Aucun pouvoir parental n'est activé avant validation de l'autorité parentale. Définir les critères, les personnes habilitées, les justificatifs strictement nécessaires et leur durée de conservation avant mise en service. Ne pas conserver inutilement de documents d'identité.
