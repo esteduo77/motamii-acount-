@@ -200,3 +200,7 @@ L'envoi de photos dans le chat familial n'est pas prévu. La première version d
 ## 21. Réponses aux messages : décision validée
 
 Les membres peuvent répondre à un message précis avec une courte citation du message d'origine. Les messages ordinaires restent possibles. Si le message d'origine est supprimé, la citation affiche « Message supprimé ». Les références restent limitées au chat de la même famille.
+
+## 22. Réactions emoji : décision validée
+
+Les membres actifs peuvent ajouter et retirer leurs propres réactions emoji aux messages du chat familial. Afficher les réactions et leur nombre sous le message. Les droits sont vérifiés côté serveur dans le périmètre de la famille active.
