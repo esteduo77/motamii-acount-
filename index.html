@@ -19,7 +19,7 @@
 <article><h3>Projets associés</h3><p>Les projets personnels seront affichés après connexion.</p><button data-go="projects">Mes projets</button></article>
 <article><h3>Famille</h3><p>Les familles et rôles seront affichés après connexion.</p><button data-go="family">Espace famille</button></article></div></section>
 <section class="panel" id="projects" hidden><h2>Mes projets</h2><div class="cards"><article><h3>Motamii Studio</h3></article><article><h3>Motamii World</h3></article><article><h3>Motamii Files</h3></article></div><p class="muted">Les accès personnels seront affichés après connexion.</p></section>
-<section class="panel" id="family" hidden><h2>Espace famille</h2><p class="muted">Tableau de bord familial · Démonstration locale</p><label for="dashboard-family">Famille affichée</label><select id="dashboard-family"><option value="a">Famille exemple A</option><option value="b">Famille exemple B</option></select><form id="rename-family" class="compose"><input id="family-name" aria-label="Nom de la famille exemple" maxlength="40" required><button type="submit">Renommer</button></form><p id="family-dashboard" class="notice" aria-live="polite"></p><div class="compose" aria-label="Accès rapides"><button type="button" id="quick-members">Membres</button><button type="button" id="quick-permissions">Autorisations</button><button type="button" id="quick-chat">Chat</button></div><div class="cards"><article><h3>Membres</h3><p>Familles et rôles.</p><button id="open-members" aria-expanded="false" aria-controls="members-preview">Voir les membres</button></article><article><h3>Autorisations</h3><p>Demandes et permissions par plateforme.</p><button id="open-permissions" aria-expanded="false" aria-controls="permissions-preview">Voir les autorisations</button></article><article><h3>Chat familial</h3><p>Messages, réponses et réactions.</p><button id="open-chat" aria-expanded="false" aria-controls="chat-preview">Ouvrir le chat</button></article></div><div id="permissions-preview" class="family-chat" hidden><h3>Autorisations familiales</h3><p class="muted">Démonstration locale, sans effet sur les vrais comptes.</p><p id="permission-family"></p><div id="permission-options"></div></div><div id="members-preview" class="family-chat" hidden><h3>Membres de la famille</h3><p class="muted">Exemple fictif, non relié aux comptes Motamii.</p><label for="family-select">Famille</label><select id="family-select"><option value="a">Famille exemple A</option><option value="b">Famille exemple B</option></select><ul id="member-list" style="list-style:none;padding:0"></ul></div><div id="chat-preview" class="family-chat" hidden><h3>Chat familial</h3><p class="muted">Aperçu local : les messages ne sont pas envoyés et disparaissent au rechargement.</p><div id="messages" class="messages" role="log" aria-live="polite"><p class="muted" id="empty-chat">Aucun message pour le moment.</p></div><form id="chat-form" class="compose"><input id="chat-text" aria-label="Message" placeholder="Écrire un message…" maxlength="500" required><button type="submit">Ajouter</button></form></div><p class="notice">Ces espaces ne sont pas encore reliés aux données familiales.</p></section>
+<section class="panel" id="family" hidden><h2>Espace famille</h2><p class="muted">Tableau de bord familial · Démonstration locale</p><label for="dashboard-family">Famille affichée</label><select id="dashboard-family"><option value="a">Famille exemple A</option><option value="b">Famille exemple B</option></select><form id="rename-family" class="compose"><input id="family-name" aria-label="Nom de la famille exemple" maxlength="40" required><button type="submit">Renommer</button></form><p id="family-dashboard" class="notice" aria-live="polite"></p><div class="compose" aria-label="Accès rapides"><button type="button" id="quick-members">Membres</button><button type="button" id="quick-permissions">Autorisations</button><button type="button" id="quick-chat">Chat</button></div><div class="cards"><article><h3>Membres</h3><p>Familles et rôles.</p><button id="open-members" aria-expanded="false" aria-controls="members-preview">Voir les membres</button></article><article><h3>Autorisations</h3><p>Demandes et permissions par plateforme.</p><button id="open-permissions" aria-expanded="false" aria-controls="permissions-preview">Voir les autorisations</button></article><article><h3>Chat familial</h3><p>Messages, réponses et réactions.</p><button id="open-chat" aria-expanded="false" aria-controls="chat-preview">Ouvrir le chat</button></article></div><div id="permissions-preview" class="family-chat" hidden><h3>Autorisations familiales</h3><p class="muted">Démonstration locale, sans effet sur les vrais comptes.</p><p id="permission-family"></p><div id="permission-options"></div></div><div id="members-preview" class="family-chat" hidden><h3>Membres de la famille</h3><p class="muted">Exemple fictif, non relié aux comptes Motamii.</p><label for="family-select">Famille</label><select id="family-select"><option value="a">Famille exemple A</option><option value="b">Famille exemple B</option></select><ul id="member-list" style="list-style:none;padding:0"></ul></div><div id="chat-preview" class="family-chat" hidden><h3>Chat familial</h3><p class="muted">Aperçu local : les messages ne sont pas envoyés et disparaissent au rechargement.</p><div id="messages" class="messages" role="log" aria-live="polite"><p class="muted" id="empty-chat">Aucun message pour le moment.</p></div><form id="chat-form" class="compose"><input id="chat-text" aria-label="Message" placeholder="Écrire un message…" maxlength="500" required><button type="submit">Ajouter</button></form></div><div class="family-chat"><h3>Invitations et demandes</h3><p class="muted">Simulation locale : aucune invitation réelle n’est envoyée.</p><form id="invite-form" class="compose"><input id="invite-name" aria-label="Nom du membre fictif" placeholder="Nom du membre fictif" maxlength="40" required><button>Créer une invitation</button></form><ul id="invite-list"></ul></div><p class="notice">Ces espaces ne sont pas encore reliés aux données familiales.</p></section>
 <section class="panel" id="settings" hidden><h2>Paramètres</h2><label for="contrast">Affichage</label><select id="contrast"><option value="soft">Rouge et blanc</option><option value="white">Fond blanc</option></select><p class="muted">Ce réglage d’affichage est enregistré sur cet appareil.</p></section>
 </main><script>
 const pages=['home','account','projects','family','settings'];
@@ -155,4 +155,36 @@ function openFamilySection(button,panel){
 document.getElementById('quick-members').addEventListener('click',()=>openFamilySection(membersButton,membersPreview));
 document.getElementById('quick-permissions').addEventListener('click',()=>openFamilySection(permissionButton,permissionPanel));
 document.getElementById('quick-chat').addEventListener('click',()=>openFamilySection(chatButton,chatPreview));
+
+const demoInvites={a:[],b:[]};
+function renderInvites(){
+ const family=familySelect.value, list=document.getElementById('invite-list');
+ list.replaceChildren();
+ demoInvites[family].forEach((invite,i)=>{
+  const li=document.createElement('li');li.className='bubble';
+  const label=document.createElement('p');label.textContent=invite.name+' — '+invite.status;li.appendChild(label);
+  if(invite.status==='Invitation en attente'){
+   const accept=document.createElement('button');accept.type='button';accept.textContent='Simuler l’acceptation';
+   accept.onclick=()=>{
+    if(demoMembers[family].some(m=>m.name===invite.name))return;
+    demoMembers[family].push({name:invite.name,role:'Enfant'});
+    permissionValues[family][invite.name]=emptyPermissions();
+    invite.status='Acceptée';renderMembers();renderPermissions();refreshMemberSummaries();renderInvites();
+   };
+   const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Annuler';cancel.style.marginLeft='8px';cancel.onclick=()=>{invite.status='Annulée';renderInvites();};
+   li.append(accept,cancel);
+  }
+  list.appendChild(li);
+ });
+ if(!demoInvites[family].length){const li=document.createElement('li');li.textContent='Aucune invitation.';list.appendChild(li);}
+}
+document.getElementById('invite-form').addEventListener('submit',e=>{
+ e.preventDefault();const input=document.getElementById('invite-name'),name=input.value.trim(),family=familySelect.value;
+ if(!name)return;
+ if(demoMembers[family].some(m=>m.name.toLowerCase()===name.toLowerCase())||demoInvites[family].some(i=>i.name.toLowerCase()===name.toLowerCase()&&i.status==='Invitation en attente')){input.setCustomValidity('Ce nom est déjà membre ou invité.');input.reportValidity();return;}
+ demoInvites[family].push({name,status:'Invitation en attente'});input.value='';renderInvites();
+});
+document.getElementById('invite-name').addEventListener('input',e=>e.target.setCustomValidity(''));
+familySelect.addEventListener('change',()=>{document.getElementById('invite-name').value='';document.getElementById('invite-name').setCustomValidity('');renderInvites();});
+renderInvites();
 </script></body></html>
