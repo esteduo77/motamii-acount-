@@ -208,3 +208,7 @@ Les membres actifs peuvent ajouter et retirer leurs propres réactions emoji aux
 ## 23. Visibilité des réactions : décision validée
 
 Les membres actifs de la famille peuvent voir quels membres ont ajouté chaque réaction emoji à un message, ainsi que le nombre de réactions. Chaque membre peut retirer uniquement sa propre réaction.
+
+## 24. Accusés de lecture : décision validée
+
+Afficher « Lu par… » sous les messages du chat familial pour indiquer quels membres les ont lus. Les informations sont accessibles uniquement aux membres actifs de la famille concernée. Définir les modalités de lecture et de conservation avant mise en service.
