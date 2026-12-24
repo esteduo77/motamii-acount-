@@ -192,3 +192,7 @@ Lorsqu'un membre supprime son propre message, afficher « Message supprimé » �
 ## 19. Affichage des messages modifiés : décision validée
 
 Après modification par son auteur, le message affiche son nouveau contenu sans mention « Modifié ». La mention « Message supprimé » reste affichée en cas de suppression.
+
+## 20. Photos dans le chat : décision validée
+
+L'envoi de photos dans le chat familial n'est pas prévu. La première version du chat repose sur des messages texte.
