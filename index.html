@@ -33,6 +33,10 @@ contrast.addEventListener('change',()=>{applyTheme();try{localStorage.setItem('m
 const chatButton=document.getElementById('open-chat'),chatPreview=document.getElementById('chat-preview');
 const chatLog=document.getElementById('messages'),chatInput=document.getElementById('chat-text');
 const demoChats={a:[],b:[]};
+const mutedChats={a:false,b:false};
+const muteLabel=document.createElement('label'),muteInput=document.createElement('input');muteInput.type='checkbox';muteLabel.append(muteInput,' Mettre ce chat en sourdine (démo)');
+chatPreview.prepend(muteLabel);
+muteInput.addEventListener('change',()=>{mutedChats[chatFamily.value]=muteInput.checked;});
 let replyTo=null;
 const replyNotice=document.createElement('p');replyNotice.className='muted';replyNotice.hidden=true;
 const replyCancel=document.createElement('button');replyCancel.type='button';replyCancel.textContent='Annuler la réponse';
@@ -46,6 +50,7 @@ chatFamily.innerHTML='<option value="a">Famille exemple A</option><option value=
 const chatLabel=document.createElement('label');chatLabel.htmlFor='chat-family';chatLabel.textContent='Famille du chat';
 chatLog.before(chatLabel,chatFamily);
 function renderChat(){
+  muteInput.checked=mutedChats[chatFamily.value];
   chatLog.replaceChildren();
   const messages=demoChats[chatFamily.value];
   if(!messages.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Aucun message pour le moment.';chatLog.appendChild(empty);}
@@ -53,18 +58,20 @@ function renderChat(){
     const msg=document.createElement('div');msg.className='bubble';
     if(value.reply!==null && messages[value.reply]){const quote=document.createElement('p');quote.className='muted';quote.textContent='Réponse à : '+messages[value.reply].text;msg.appendChild(quote);}
     const body=document.createElement('div');body.textContent=value.text;msg.appendChild(body);
+    const receipt=document.createElement('p');receipt.className='muted';receipt.textContent=value.read?'Lecture simulée : lu':'Lecture simulée : non lu';msg.appendChild(receipt);
     const actions=document.createElement('div');actions.className='compose';
     const reply=document.createElement('button');reply.type='button';reply.textContent='Répondre';
     reply.addEventListener('click',()=>{replyTo=i;replyText.textContent='Réponse à : '+value.text;replyNotice.hidden=false;chatInput.focus();});
     const react=document.createElement('button');react.type='button';react.textContent=value.reacted?'Retirer 👍':'Réagir 👍';react.setAttribute('aria-pressed',String(value.reacted));
     react.addEventListener('click',()=>{value.reacted=!value.reacted;renderChat();});
-    actions.append(reply,react);msg.appendChild(actions);chatLog.appendChild(msg);
+    const read=document.createElement('button');read.type='button';read.textContent=value.read?'Marquer non lu':'Simuler la lecture';read.addEventListener('click',()=>{value.read=!value.read;renderChat();});
+    actions.append(reply,react,read);msg.appendChild(actions);chatLog.appendChild(msg);
   });
   chatLog.scrollTop=chatLog.scrollHeight;
 }
 chatButton.addEventListener('click',()=>{chatPreview.hidden=!chatPreview.hidden;chatButton.setAttribute('aria-expanded',String(!chatPreview.hidden));chatButton.textContent=chatPreview.hidden?'Ouvrir le chat':'Fermer le chat';if(!chatPreview.hidden){chatFamily.value=familySelect.value;renderChat();}});
 chatFamily.addEventListener('change',()=>{familySelect.value=chatFamily.value;chatInput.value='';clearReply();renderMembers();renderChat();});
-document.getElementById('chat-form').addEventListener('submit',e=>{e.preventDefault();const value=chatInput.value.trim();if(!value)return;demoChats[chatFamily.value].push({text:value,reply:replyTo,reacted:false});clearReply();renderChat();chatInput.value='';chatInput.focus();});
+document.getElementById('chat-form').addEventListener('submit',e=>{e.preventDefault();const value=chatInput.value.trim();if(!value)return;demoChats[chatFamily.value].push({text:value,reply:replyTo,reacted:false,read:false});clearReply();renderChat();chatInput.value='';chatInput.focus();});
 const membersButton=document.getElementById('open-members'),membersPreview=document.getElementById('members-preview'),familySelect=document.getElementById('family-select');
 const demoMembers={a:[{name:'Membre A',role:'Responsable familial'},{name:'Membre B',role:'Enfant'}],b:[{name:'Membre C',role:'Responsable familial'},{name:'Membre D',role:'Enfant'}]};
 function renderMembers(){const list=document.getElementById('member-list');list.replaceChildren();demoMembers[familySelect.value].forEach(member=>{const li=document.createElement('li');const name=document.createElement('strong');name.textContent=member.name;const avatar=document.createElement('span');avatar.textContent=member.name.replace('Membre ','').slice(0,1);avatar.setAttribute('aria-hidden','true');avatar.style.cssText='display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#ffe0e2;color:#b71928;font-weight:bold;margin-right:10px';li.appendChild(avatar);const role=document.createElement('span');role.className='muted';role.textContent=' — '+member.role;li.append(name,role);const summary=document.createElement('p');summary.className='muted';summary.style.cssText='flex-basis:100%;margin:4px 0 8px 46px';summary.dataset.memberSummary=member.name;li.appendChild(summary);const details=document.createElement('button');details.type='button';details.textContent='Voir ses autorisations';details.addEventListener('click',()=>{permissionPanel.hidden=false;permissionButton.setAttribute('aria-expanded','true');permissionButton.textContent='Fermer les autorisations';renderPermissions();permissionMember.value=member.name;renderPermissions();permissionMember.focus();permissionPanel.scrollIntoView({block:'nearest'});});li.appendChild(details);li.style.cssText='display:flex;align-items:center;gap:4px;padding:8px 0;flex-wrap:wrap';list.appendChild(li);});}
