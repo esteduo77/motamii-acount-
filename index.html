@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motamii Account</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff5f5;color:#29232a;font-family:ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",sans-serif}header{background:#fff;border-bottom:1px solid #f1d9db;padding:20px 6%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.logo{font-size:38px;font-weight:900;letter-spacing:-2px;color:#e52532}header span{color:#8c5055;font-weight:700}main{max-width:950px;margin:48px auto;padding:0 20px}h1{font-size:clamp(30px,5vw,48px);color:#b71928;margin:0 0 12px}p{line-height:1.55}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:32px}article{background:white;border:1px solid #f1d9db;border-radius:24px;padding:26px;box-shadow:0 5px 18px #9a15200b}h2{color:#b71928;margin:0 0 10px}button{border:0;border-radius:999px;background:#e52532;color:white;padding:13px 22px;font:inherit;font-weight:bold;cursor:pointer}button:focus-visible{outline:3px solid #85121d;outline-offset:3px}section{margin-top:20px;padding:22px;border-radius:20px;background:white;border:1px solid #f1d9db}[hidden]{display:none}
+</style>
+</head>
+<body>
+<header><div class="logo">motamii</div><span>Account</span></header>
+<main>
+<h1>Ton espace Motamii</h1>
+<p>Retrouve les espaces de ton compte et de ta famille.</p>
+<div class="cards">
+<article><h2>Mon compte</h2><p>Profil et paramètres du compte Motamii.</p><button type="button" aria-controls="account" aria-expanded="false">Voir le compte</button></article>
+<article><h2>Espace famille</h2><p>Membres, autorisations et chat familial.</p><button type="button" aria-controls="family" aria-expanded="false">Voir l’espace famille</button></article>
+</div>
+<section id="account" hidden><h2>Mon compte</h2><p>La connexion au compte Motamii sera ajoutée ici.</p></section>
+<section id="family" hidden><h2>Espace famille</h2><p>Les membres, autorisations et le chat seront accessibles après intégration du compte.</p></section>
+</main>
+<script>
+document.querySelectorAll('button[aria-controls]').forEach(button=>button.addEventListener('click',()=>{const panel=document.getElementById(button.getAttribute('aria-controls'));panel.hidden=!panel.hidden;button.setAttribute('aria-expanded',String(!panel.hidden));}));
+</script>
+</body>
+</html>
