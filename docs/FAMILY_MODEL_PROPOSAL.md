@@ -220,3 +220,7 @@ Le chat familial ne proposera pas de fonction d'épinglage des messages en haut 
 ## 26. Notifications en sourdine : décision validée
 
 Chaque membre peut mettre en sourdine les notifications de nouveaux messages du chat familial, individuellement et sans perdre l'accès aux messages. Les notifications importantes liées aux autorisations parentales restent actives et distinctes du réglage du chat.
+
+## 27. Recherche dans le chat : décision validée
+
+Aucune fonction de recherche des anciens messages n'est prévue dans le chat familial. La consultation de l'historique accessible reste possible.
