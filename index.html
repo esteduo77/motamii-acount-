@@ -250,6 +250,16 @@ renderLeave();
 
 const familyHistory={a:[],b:[]};
 const familyNotifications={a:[],b:[]};
+const notificationListStorageKey='motamii-family-notifications-v1';
+try{
+ const saved=JSON.parse(localStorage.getItem(notificationListStorageKey)||'{}');
+ Object.keys(familyNotifications).forEach(f=>{
+  if(Array.isArray(saved[f]))familyNotifications[f]=saved[f].filter(n=>n && typeof n.event==='string' && typeof n.read==='boolean');
+ });
+}catch(e){}
+function saveFamilyNotifications(){
+ try{localStorage.setItem(notificationListStorageKey,JSON.stringify(familyNotifications));}catch(e){}
+}
 const notificationPreferences={a:true,b:true};
 const notificationCategories={invitations:'Invitations',requests:'Demandes',members:'Membres',permissions:'Autorisations',family:'Famille'};
 const categoryPreferences={a:{},b:{}};
@@ -287,7 +297,7 @@ function renderHistory(){
 }
 function recordEvent(family,message,category="members"){
  const event=new Date().toLocaleString('fr-FR')+' — '+message;
- familyHistory[family].unshift(event);if(notificationPreferences[family] && categoryPreferences[family][category])familyNotifications[family].unshift({event,read:false,category});
+ familyHistory[family].unshift(event);if(notificationPreferences[family] && categoryPreferences[family][category]){familyNotifications[family].unshift({event,read:false,category});saveFamilyNotifications();}
  renderHistory();renderNotifications();
 }
 familySelect.addEventListener('change',renderHistory);
@@ -300,10 +310,10 @@ function renderNotifications(){
  items.forEach(n=>{
   const li=document.createElement('li');li.className='bubble';
   const label=document.createElement('p');label.textContent=(n.read?'Lu : ':'Nouveau : ')+n.event;li.appendChild(label);
-  if(!n.read){const button=document.createElement('button');button.type='button';button.textContent='Marquer comme lu';button.onclick=()=>{n.read=true;renderNotifications();};li.appendChild(button);}
+  if(!n.read){const button=document.createElement('button');button.type='button';button.textContent='Marquer comme lu';button.onclick=()=>{n.read=true;saveFamilyNotifications();renderNotifications();};li.appendChild(button);}
   list.appendChild(li);
  });
 }
-document.getElementById('read-all').onclick=()=>{familyNotifications[familySelect.value].forEach(n=>n.read=true);renderNotifications();};
+document.getElementById('read-all').onclick=()=>{familyNotifications[familySelect.value].forEach(n=>n.read=true);saveFamilyNotifications();renderNotifications();};
 familySelect.addEventListener('change',renderNotifications);renderNotifications();
 </script></body></html>
