@@ -162,3 +162,7 @@ Motamii Account regroupera dans un tableau de bord familial unique les paramètr
 - Vue responsable : gestion des membres, invitations, autorisations par plateforme, notifications et historique des décisions dans le périmètre autorisé.
 - Vue enfant : consultation de ses propres autorisations, explications adaptées à son âge et possibilité de demander une nouvelle autorisation, sans pouvoir l'approuver soi-même.
 - Les deux vues appartiennent au même tableau de bord Motamii Account ; les droits sont vérifiés côté serveur, indépendamment de l'affichage.
+
+## 13. Vérification de l'autorité parentale : principe validé
+
+Le responsable crée son propre compte, demande le rattachement à l'enfant, puis une invitation et une confirmation sont effectuées. Une vérification supplémentaire de l'autorité parentale est requise avant activation des permissions. La méthode concrète reste à définir. Ne pas conserver inutilement de documents d'identité ; limiter la collecte et la conservation au strict nécessaire.
