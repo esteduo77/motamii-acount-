@@ -184,3 +184,7 @@ Les nouveaux membres actifs peuvent consulter les messages antérieurs à leur a
 ## 17. Modification et suppression des messages : décision validée
 
 Chaque membre actif peut modifier ou supprimer ses propres messages dans le chat familial. Les modalités d'affichage et de conservation éventuelle des traces restent à définir avant mise en service. Les droits doivent être vérifiés côté serveur.
+
+## 18. Affichage des messages supprimés : décision validée
+
+Lorsqu'un membre supprime son propre message, afficher « Message supprimé » à sa place dans le chat familial. La politique de conservation technique éventuelle reste à définir avant mise en service.
