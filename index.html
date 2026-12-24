@@ -66,8 +66,8 @@ chatButton.addEventListener('click',()=>{chatPreview.hidden=!chatPreview.hidden;
 chatFamily.addEventListener('change',()=>{familySelect.value=chatFamily.value;chatInput.value='';clearReply();renderMembers();renderChat();});
 document.getElementById('chat-form').addEventListener('submit',e=>{e.preventDefault();const value=chatInput.value.trim();if(!value)return;demoChats[chatFamily.value].push({text:value,reply:replyTo,reacted:false});clearReply();renderChat();chatInput.value='';chatInput.focus();});
 const membersButton=document.getElementById('open-members'),membersPreview=document.getElementById('members-preview'),familySelect=document.getElementById('family-select');
-const demoMembers={a:['Membre A — Responsable familial','Membre B — Enfant'],b:['Membre C — Responsable familial','Membre D — Enfant']};
-function renderMembers(){const list=document.getElementById('member-list');list.replaceChildren();demoMembers[familySelect.value].forEach(name=>{const li=document.createElement('li');li.textContent=name;list.appendChild(li);});}
+const demoMembers={a:[{name:'Membre A',role:'Responsable familial'},{name:'Membre B',role:'Enfant'}],b:[{name:'Membre C',role:'Responsable familial'},{name:'Membre D',role:'Enfant'}]};
+function renderMembers(){const list=document.getElementById('member-list');list.replaceChildren();demoMembers[familySelect.value].forEach(member=>{const li=document.createElement('li');const name=document.createElement('strong');name.textContent=member.name;const role=document.createElement('span');role.className='muted';role.textContent=' — '+member.role;li.append(name,role);list.appendChild(li);});}
 renderMembers();familySelect.addEventListener('change',()=>{renderMembers();chatFamily.value=familySelect.value;chatInput.value='';clearReply();renderChat();});
 membersButton.addEventListener('click',()=>{membersPreview.hidden=!membersPreview.hidden;membersButton.setAttribute('aria-expanded',String(!membersPreview.hidden));membersButton.textContent=membersPreview.hidden?'Voir les membres':'Fermer les membres';});
 
