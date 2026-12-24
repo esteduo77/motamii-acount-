@@ -78,9 +78,17 @@ const permissionDetails={
  Files:{title:'Motamii Files',description:'Stockage et partage de fichiers Motamii.',items:['Consulter ses fichiers','Ajouter des fichiers','Partager des fichiers']}
 };
 function emptyPermissions(){return Object.fromEntries(Object.entries(permissionDetails).map(([app,detail])=>[app,Object.fromEntries(detail.items.map(item=>[item,false]))]));}
-const permissionValues={a:emptyPermissions(),b:emptyPermissions()};
+const permissionValues=Object.fromEntries(Object.entries(demoMembers).map(([family,members])=>[family,Object.fromEntries(members.map(member=>[member.name,emptyPermissions()]))]));
+const permissionMemberLabel=document.createElement('label');permissionMemberLabel.htmlFor='permission-member';permissionMemberLabel.textContent='Membre';
+const permissionMember=document.createElement('select');permissionMember.id='permission-member';
+document.getElementById('permission-family').after(permissionMemberLabel,permissionMember);
+permissionMember.addEventListener('change',renderPermissions);
 function renderPermissions(){
  const family=familySelect.value;
+ const previous=permissionMember.value;permissionMember.replaceChildren();
+ demoMembers[family].forEach(member=>{const option=document.createElement('option');option.value=member.name;option.textContent=member.name+' — '+member.role;permissionMember.appendChild(option);});
+ if(demoMembers[family].some(member=>member.name===previous))permissionMember.value=previous;
+ const member=permissionMember.value;
  document.getElementById('permission-family').textContent=familySelect.options[familySelect.selectedIndex].text;
  const area=document.getElementById('permission-options');area.replaceChildren();
  Object.entries(permissionDetails).forEach(([platform,detail])=>{
@@ -89,8 +97,8 @@ function renderPermissions(){
   card.append(title,description);
   detail.items.forEach(item=>{
    const label=document.createElement('label'),input=document.createElement('input');
-   input.type='checkbox';input.checked=permissionValues[family][platform][item];
-   input.addEventListener('change',()=>{permissionValues[family][platform][item]=input.checked;});
+   input.type='checkbox';input.checked=permissionValues[family][member][platform][item];
+   input.addEventListener('change',()=>{permissionValues[family][member][platform][item]=input.checked;});
    label.append(input,document.createTextNode(' '+item));card.appendChild(label);
   });
   area.appendChild(card);
