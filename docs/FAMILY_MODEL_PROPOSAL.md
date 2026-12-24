@@ -152,3 +152,7 @@ Chaque plateforme conserve ses propres règles métier. Motamii Account centrali
 ## 10. Désaccord entre responsables : décision validée
 
 Si un responsable parental retire son consentement pour un enfant et une finalité, la fonctionnalité concernée est bloquée même si un autre responsable l'avait autorisée. Le blocage reste en vigueur jusqu'à résolution du désaccord et validation des autorisations nécessaires. Les données et créations de l'enfant ne sont pas supprimées du seul fait de ce blocage. Les autres fonctionnalités et plateformes ne sont pas automatiquement affectées.
+
+## 11. Tableau de bord familial unique : décision validée
+
+Motamii Account regroupera dans un tableau de bord familial unique les paramètres et autorisations de Motamii World, Motamii Studio et Motamii Files. Chaque plateforme conserve ses règles et ses autorisations propres. Les responsables validés peuvent consulter les membres, gérer les invitations et les autorisations dans leur périmètre et consulter l'historique des décisions. L'enfant peut consulter ses propres autorisations et les explications adaptées à son âge, sans accès automatique aux données privées des autres membres.
