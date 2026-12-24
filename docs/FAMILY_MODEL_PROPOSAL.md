@@ -196,3 +196,7 @@ Après modification par son auteur, le message affiche son nouveau contenu sans 
 ## 20. Photos dans le chat : décision validée
 
 L'envoi de photos dans le chat familial n'est pas prévu. La première version du chat repose sur des messages texte.
+
+## 21. Réponses aux messages : décision validée
+
+Les membres peuvent répondre à un message précis avec une courte citation du message d'origine. Les messages ordinaires restent possibles. Si le message d'origine est supprimé, la citation affiche « Message supprimé ». Les références restent limitées au chat de la même famille.
