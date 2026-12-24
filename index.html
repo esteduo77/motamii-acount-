@@ -19,7 +19,7 @@
 <article><h3>Projets associés</h3><p>Les projets personnels seront affichés après connexion.</p><button data-go="projects">Mes projets</button></article>
 <article><h3>Famille</h3><p>Les familles et rôles seront affichés après connexion.</p><button data-go="family">Espace famille</button></article></div></section>
 <section class="panel" id="projects" hidden><h2>Mes projets</h2><div class="cards"><article><h3>Motamii Studio</h3></article><article><h3>Motamii World</h3></article><article><h3>Motamii Files</h3></article></div><p class="muted">Les accès personnels seront affichés après connexion.</p></section>
-<section class="panel" id="family" hidden><h2>Espace famille</h2><p class="muted">Tableau de bord familial · Démonstration locale</p><label for="dashboard-family">Famille affichée</label><select id="dashboard-family"><option value="a">Famille exemple A</option><option value="b">Famille exemple B</option></select><form id="rename-family" class="compose"><input id="family-name" aria-label="Nom de la famille exemple" maxlength="40" required><button type="submit">Renommer</button></form><p id="family-dashboard" class="notice" aria-live="polite"></p><div class="compose" aria-label="Accès rapides"><button type="button" id="quick-members">Membres</button><button type="button" id="quick-permissions">Autorisations</button><button type="button" id="quick-chat">Chat</button></div><div class="cards"><article><h3>Membres</h3><p>Familles et rôles.</p><button id="open-members" aria-expanded="false" aria-controls="members-preview">Voir les membres</button></article><article><h3>Autorisations</h3><p>Demandes et permissions par plateforme.</p><button id="open-permissions" aria-expanded="false" aria-controls="permissions-preview">Voir les autorisations</button></article><article><h3>Chat familial</h3><p>Messages, réponses et réactions.</p><button id="open-chat" aria-expanded="false" aria-controls="chat-preview">Ouvrir le chat</button></article></div><div id="permissions-preview" class="family-chat" hidden><h3>Autorisations familiales</h3><p class="muted">Démonstration locale, sans effet sur les vrais comptes.</p><p id="permission-family"></p><div id="permission-options"></div></div><div id="members-preview" class="family-chat" hidden><h3>Membres de la famille</h3><p class="muted">Exemple fictif, non relié aux comptes Motamii.</p><label for="family-select">Famille</label><select id="family-select"><option value="a">Famille exemple A</option><option value="b">Famille exemple B</option></select><ul id="member-list" style="list-style:none;padding:0"></ul></div><div id="chat-preview" class="family-chat" hidden><h3>Chat familial</h3><p class="muted">Aperçu local : les messages ne sont pas envoyés et disparaissent au rechargement.</p><div id="messages" class="messages" role="log" aria-live="polite"><p class="muted" id="empty-chat">Aucun message pour le moment.</p></div><form id="chat-form" class="compose"><input id="chat-text" aria-label="Message" placeholder="Écrire un message…" maxlength="500" required><button type="submit">Ajouter</button></form></div><div class="family-chat"><h3>Invitations et demandes</h3><p class="muted">Simulation locale : aucune invitation réelle n’est envoyée.</p><form id="invite-form" class="compose"><input id="invite-name" aria-label="Nom du membre fictif" placeholder="Nom du membre fictif" maxlength="40" required><button>Créer une invitation</button></form><ul id="invite-list"></ul></div><div class="family-chat"><h3>Demandes d’adhésion</h3><p class="muted">Simulation locale des demandes et décisions.</p><form id="request-form" class="compose"><input id="request-name" aria-label="Nom du demandeur fictif" placeholder="Nom du demandeur fictif" maxlength="40" required><button>Simuler une demande</button></form><ul id="request-list"></ul></div><div class="family-chat"><h3>Quitter une famille</h3><p class="muted">Simule le départ d’un membre de la famille sélectionnée.</p><label for="leave-member">Membre</label><select id="leave-member"></select><button type="button" id="leave-family">Simuler le départ</button><p id="leave-status" role="status"></p></div><p class="notice">Ces espaces ne sont pas encore reliés aux données familiales.</p></section>
+<section class="panel" id="family" hidden><h2>Espace famille</h2><p class="muted">Tableau de bord familial · Démonstration locale</p><label for="dashboard-family">Famille affichée</label><select id="dashboard-family"><option value="a">Famille exemple A</option><option value="b">Famille exemple B</option></select><form id="rename-family" class="compose"><input id="family-name" aria-label="Nom de la famille exemple" maxlength="40" required><button type="submit">Renommer</button></form><p id="family-dashboard" class="notice" aria-live="polite"></p><div class="compose" aria-label="Accès rapides"><button type="button" id="quick-members">Membres</button><button type="button" id="quick-permissions">Autorisations</button><button type="button" id="quick-chat">Chat</button></div><div class="cards"><article><h3>Membres</h3><p>Familles et rôles.</p><button id="open-members" aria-expanded="false" aria-controls="members-preview">Voir les membres</button></article><article><h3>Autorisations</h3><p>Demandes et permissions par plateforme.</p><button id="open-permissions" aria-expanded="false" aria-controls="permissions-preview">Voir les autorisations</button></article><article><h3>Chat familial</h3><p>Messages, réponses et réactions.</p><button id="open-chat" aria-expanded="false" aria-controls="chat-preview">Ouvrir le chat</button></article></div><div id="permissions-preview" class="family-chat" hidden><h3>Autorisations familiales</h3><p class="muted">Démonstration locale, sans effet sur les vrais comptes.</p><p id="permission-family"></p><div id="permission-options"></div></div><div id="members-preview" class="family-chat" hidden><h3>Membres de la famille</h3><p class="muted">Exemple fictif, non relié aux comptes Motamii.</p><label for="family-select">Famille</label><select id="family-select"><option value="a">Famille exemple A</option><option value="b">Famille exemple B</option></select><ul id="member-list" style="list-style:none;padding:0"></ul></div><div id="chat-preview" class="family-chat" hidden><h3>Chat familial</h3><p class="muted">Aperçu local : les messages ne sont pas envoyés et disparaissent au rechargement.</p><div id="messages" class="messages" role="log" aria-live="polite"><p class="muted" id="empty-chat">Aucun message pour le moment.</p></div><form id="chat-form" class="compose"><input id="chat-text" aria-label="Message" placeholder="Écrire un message…" maxlength="500" required><button type="submit">Ajouter</button></form></div><div class="family-chat"><h3>Invitations et demandes</h3><p class="muted">Simulation locale : aucune invitation réelle n’est envoyée.</p><form id="invite-form" class="compose"><input id="invite-name" aria-label="Nom du membre fictif" placeholder="Nom du membre fictif" maxlength="40" required><button>Créer une invitation</button></form><ul id="invite-list"></ul></div><div class="family-chat"><h3>Demandes d’adhésion</h3><p class="muted">Simulation locale des demandes et décisions.</p><form id="request-form" class="compose"><input id="request-name" aria-label="Nom du demandeur fictif" placeholder="Nom du demandeur fictif" maxlength="40" required><button>Simuler une demande</button></form><ul id="request-list"></ul></div><div class="family-chat"><h3>Quitter une famille</h3><p class="muted">Simule le départ d’un membre de la famille sélectionnée.</p><label for="leave-member">Membre</label><select id="leave-member"></select><button type="button" id="leave-family">Simuler le départ</button><p id="leave-status" role="status"></p></div><div class="family-chat"><h3>Historique familial</h3><p class="muted">Événements de la démonstration pour la famille sélectionnée.</p><ul id="family-history" aria-live="polite"></ul></div><p class="notice">Ces espaces ne sont pas encore reliés aux données familiales.</p></section>
 <section class="panel" id="settings" hidden><h2>Paramètres</h2><label for="contrast">Affichage</label><select id="contrast"><option value="soft">Rouge et blanc</option><option value="white">Fond blanc</option></select><p class="muted">Ce réglage d’affichage est enregistré sur cet appareil.</p></section>
 </main><script>
 const pages=['home','account','projects','family','settings'];
@@ -82,14 +82,14 @@ remove.addEventListener('click',()=>{
  if(demoMembers[family].filter(m=>m.role==='Responsable familial').length===1 && member.role==='Responsable familial'){alert('Conserve au moins un responsable familial.');return;}
  if(!confirm('Retirer '+member.name+' de cette famille de démonstration ? Ses permissions locales seront supprimées.'))return;
  demoMembers[family]=demoMembers[family].filter(m=>m!==member);
- delete permissionValues[family][member.name];renderMembers();renderPermissions();refreshMemberSummaries();
+ delete permissionValues[family][member.name];recordEvent(family,member.name+' a quitté la famille');renderMembers();renderPermissions();refreshMemberSummaries();
 });
 li.appendChild(remove);
 const roleLabel=document.createElement('label');roleLabel.textContent='Rôle (démo) ';
 const roleSelect=document.createElement('select');
 ['Responsable familial','Enfant'].forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;roleSelect.appendChild(option);});
 roleSelect.value=member.role;
-roleSelect.addEventListener('change',()=>{if(member.role==='Responsable familial' && roleSelect.value!=='Responsable familial' && demoMembers[familySelect.value].filter(m=>m.role==='Responsable familial').length===1){alert('Conserve au moins un responsable familial.');roleSelect.value=member.role;return;}member.role=roleSelect.value;renderMembers();renderPermissions();});
+roleSelect.addEventListener('change',()=>{if(member.role==='Responsable familial' && roleSelect.value!=='Responsable familial' && demoMembers[familySelect.value].filter(m=>m.role==='Responsable familial').length===1){alert('Conserve au moins un responsable familial.');roleSelect.value=member.role;return;}recordEvent(familySelect.value,member.name+' : '+member.role+' → '+roleSelect.value);member.role=roleSelect.value;renderMembers();renderPermissions();});
 roleLabel.appendChild(roleSelect);li.appendChild(roleLabel);li.style.cssText='display:flex;align-items:center;gap:4px;padding:8px 0;flex-wrap:wrap';list.appendChild(li);});}
 renderMembers();familySelect.addEventListener('change',()=>{renderMembers();chatFamily.value=familySelect.value;chatInput.value='';clearReply();renderChat();});
 membersButton.addEventListener('click',()=>{membersPreview.hidden=!membersPreview.hidden;membersButton.setAttribute('aria-expanded',String(!membersPreview.hidden));membersButton.textContent=membersPreview.hidden?'Voir les membres':'Fermer les membres';});
@@ -116,7 +116,7 @@ function updateFamilyNames(){
 }
 document.getElementById('rename-family').addEventListener('submit',e=>{
  e.preventDefault();const name=document.getElementById('family-name').value.trim();if(!name)return;
- familyNames[familySelect.value]=name;updateFamilyNames();renderPermissions();refreshDashboard();
+ recordEvent(familySelect.value,'Famille renommée : '+name);familyNames[familySelect.value]=name;updateFamilyNames();renderPermissions();refreshDashboard();
 });
 function refreshDashboard(){
  updateFamilyNames();
@@ -177,10 +177,10 @@ function renderInvites(){
    accept.onclick=()=>{
     if(demoMembers[family].some(m=>m.name===invite.name))return;
     demoMembers[family].push({name:invite.name,role:'Enfant'});
-    permissionValues[family][invite.name]=emptyPermissions();
+    permissionValues[family][invite.name]=emptyPermissions();recordEvent(family,invite.name+' a rejoint la famille');
     invite.status='Acceptée';renderMembers();renderPermissions();refreshMemberSummaries();renderInvites();
    };
-   const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Annuler';cancel.style.marginLeft='8px';cancel.onclick=()=>{invite.status='Annulée';renderInvites();};
+   const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Annuler';cancel.style.marginLeft='8px';cancel.onclick=()=>{invite.status='Annulée';recordEvent(family,'Invitation annulée : '+invite.name);renderInvites();};
    li.append(accept,cancel);
   }
   list.appendChild(li);
@@ -191,7 +191,7 @@ document.getElementById('invite-form').addEventListener('submit',e=>{
  e.preventDefault();const input=document.getElementById('invite-name'),name=input.value.trim(),family=familySelect.value;
  if(!name)return;
  if(demoMembers[family].some(m=>m.name.toLowerCase()===name.toLowerCase())||demoInvites[family].some(i=>i.name.toLowerCase()===name.toLowerCase()&&i.status==='Invitation en attente')){input.setCustomValidity('Ce nom est déjà membre ou invité.');input.reportValidity();return;}
- demoInvites[family].push({name,status:'Invitation en attente'});input.value='';renderInvites();
+ demoInvites[family].push({name,status:'Invitation en attente'});recordEvent(family,'Invitation créée : '+name);input.value='';renderInvites();
 });
 document.getElementById('invite-name').addEventListener('input',e=>e.target.setCustomValidity(''));
 familySelect.addEventListener('change',()=>{document.getElementById('invite-name').value='';document.getElementById('invite-name').setCustomValidity('');renderInvites();});
@@ -209,11 +209,11 @@ function renderRequests(){
    accept.onclick=()=>{
     if(demoMembers[family].some(m=>m.name.toLowerCase()===request.name.toLowerCase()))return;
     demoMembers[family].push({name:request.name,role:'Enfant'});
-    permissionValues[family][request.name]=emptyPermissions();
+    permissionValues[family][request.name]=emptyPermissions();recordEvent(family,request.name+' a rejoint la famille');
     request.status='Acceptée';renderMembers();renderPermissions();refreshMemberSummaries();renderRequests();
    };
    const refuse=document.createElement('button');refuse.type='button';refuse.textContent='Refuser';refuse.style.marginLeft='8px';
-   refuse.onclick=()=>{request.status='Refusée';renderRequests();};
+   refuse.onclick=()=>{request.status='Refusée';recordEvent(family,'Demande refusée : '+request.name);renderRequests();};
    li.append(accept,refuse);
   }
   list.appendChild(li);
@@ -225,7 +225,7 @@ document.getElementById('request-form').addEventListener('submit',e=>{
  e.preventDefault();const family=familySelect.value,name=requestInput.value.trim();if(!name)return;
  const same=n=>n.toLowerCase()===name.toLowerCase();
  if(demoMembers[family].some(m=>same(m.name))||demoRequests[family].some(q=>same(q.name)&&q.status==='En attente')||demoInvites[family].some(q=>same(q.name)&&q.status==='Invitation en attente')){requestInput.setCustomValidity('Ce nom est déjà membre ou en attente.');requestInput.reportValidity();return;}
- demoRequests[family].push({name,status:'En attente'});requestInput.value='';renderRequests();
+ demoRequests[family].push({name,status:'En attente'});recordEvent(family,'Demande reçue : '+name);requestInput.value='';renderRequests();
 });
 familySelect.addEventListener('change',()=>{requestInput.value='';requestInput.setCustomValidity('');renderRequests();});
 renderRequests();
@@ -240,11 +240,25 @@ document.getElementById('leave-family').addEventListener('click',()=>{
  if(!member)return;
  if(member.role==='Responsable familial'&&demoMembers[family].filter(m=>m.role==='Responsable familial').length===1){leaveStatus.textContent='Le dernier responsable ne peut pas quitter la famille.';return;}
  if(!confirm('Simuler le départ de '+member.name+' ? Ses permissions locales seront supprimées.'))return;
- demoMembers[family]=demoMembers[family].filter(m=>m!==member);delete permissionValues[family][member.name];
+ demoMembers[family]=demoMembers[family].filter(m=>m!==member);delete permissionValues[family][member.name];recordEvent(family,member.name+' a quitté la famille');
  renderMembers();renderPermissions();refreshMemberSummaries();renderLeave();leaveStatus.textContent=member.name+' a quitté la famille de démonstration.';
 });
 const originalRenderMembers=renderMembers;
 renderMembers=function(){originalRenderMembers();renderLeave();};
 familySelect.addEventListener('change',()=>{renderLeave();leaveStatus.textContent='';});
 renderLeave();
+
+const familyHistory={a:[],b:[]};
+function renderHistory(){
+ const list=document.getElementById('family-history');list.replaceChildren();
+ const events=familyHistory[familySelect.value];
+ if(!events.length){const li=document.createElement('li');li.textContent='Aucun événement pour le moment.';list.appendChild(li);return;}
+ events.forEach(event=>{const li=document.createElement('li');li.textContent=event;list.appendChild(li);});
+}
+function recordEvent(family,message){
+ familyHistory[family].unshift(new Date().toLocaleString('fr-FR')+' — '+message);
+ renderHistory();
+}
+familySelect.addEventListener('change',renderHistory);
+renderHistory();
 </script></body></html>
