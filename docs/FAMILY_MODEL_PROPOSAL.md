@@ -204,3 +204,7 @@ Les membres peuvent répondre à un message précis avec une courte citation du 
 ## 22. Réactions emoji : décision validée
 
 Les membres actifs peuvent ajouter et retirer leurs propres réactions emoji aux messages du chat familial. Afficher les réactions et leur nombre sous le message. Les droits sont vérifiés côté serveur dans le périmètre de la famille active.
+
+## 23. Visibilité des réactions : décision validée
+
+Les membres actifs de la famille peuvent voir quels membres ont ajouté chaque réaction emoji à un message, ainsi que le nombre de réactions. Chaque membre peut retirer uniquement sa propre réaction.
