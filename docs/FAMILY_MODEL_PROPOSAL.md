@@ -123,8 +123,8 @@ Champs possibles : `family_id`, `user_id`, `platform_id`, `permission_code`, `st
 2. Un foyer peut-il avoir plusieurs responsables ? **Oui, décision prise.**
 3. **Principe décidé :** invitation, acceptation avec le compte personnel authentifié, puis vérification supplémentaire avant activation des pouvoirs parentaux. La méthode concrète de vérification reste à définir.
 4. **Plateformes retenues pour le premier périmètre :** Motamii World, Motamii Studio et Motamii Files. Les finalités et fonctions précises nécessitant un consentement devront être définies séparément pour chaque plateforme.
-5. **Retrait du consentement :** dès qu'un retrait est validé côté serveur, les plateformes concernées doivent bloquer sans délai les fonctions qui exigent ce consentement. Les données de l'utilisateur ne sont pas supprimées du seul fait du retrait ; leur conservation et les autres droits restent soumis aux règles propres à la plateforme et aux obligations applicables. Comment gérer un désaccord, une séparation, le départ d'un membre ou la révocation d'un responsable reste à définir.
-6. Quelle durée de conservation appliquer aux invitations et preuves de consentement ?
+5. **Retrait du consentement :** dès qu'un retrait est validé côté serveur, les plateformes concernées doivent bloquer sans délai les fonctions qui exigent ce consentement. Les données de l'utilisateur ne sont pas supprimées du seul fait du retrait ; leur conservation et les autres droits restent soumis aux règles propres à la plateforme et aux obligations applicables. Comment gérer un désaccord, une séparation ou la révocation d'un responsable reste à définir. Le départ d'un membre est désormais défini.
+6. Quelle durée de conservation appliquer aux invitations et preuves de consentement ? (Distincte de la validité de 7 jours.)
 
 ## 7. Premier périmètre de plateformes
 
@@ -143,3 +143,8 @@ Chaque plateforme conserve ses propres règles métier. Motamii Account centrali
 - Aucun déplacement des comptes ou fichiers Motamii Files.
 - Aucun accès transversal aux contenus privés des plateformes.
 - Aucune approbation parentale fondée uniquement sur une case cochée par l'enfant.
+
+## 9. Décisions complémentaires validées
+
+- Une invitation est valable 7 jours, à usage unique et révocable par le responsable qui l'a émise. L'adhésion n'est activée qu'après acceptation explicite par le destinataire, sous réserve de la vérification supplémentaire requise pour un rôle parental.
+- Le départ d'une famille révoque immédiatement les accès familiaux à ce foyer. Le compte Motamii, les autres adhésions familiales et les créations et données personnelles restent intacts. Les consentements dépendant de cette adhésion doivent être réévalués avant de permettre les fonctions concernées.
