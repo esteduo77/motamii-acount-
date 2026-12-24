@@ -14,10 +14,14 @@
 <section class="panel" id="account" hidden><h2>Mon compte</h2><p>Profil, pseudonyme, avatar et langue du compte commun.</p><p class="notice">Connexion au compte Motamii : intégration en attente. Aucun compte n’est créé sur cette page.</p></section>
 <section class="panel" id="projects" hidden><h2>Mes projets</h2><div class="cards"><article><h3>Motamii Studio</h3></article><article><h3>Motamii World</h3></article><article><h3>Motamii Files</h3></article></div><p class="muted">Les accès personnels seront affichés après connexion.</p></section>
 <section class="panel" id="family" hidden><h2>Espace famille</h2><div class="cards"><article><h3>Membres</h3><p>Familles et rôles.</p></article><article><h3>Autorisations</h3><p>Demandes et permissions par plateforme.</p></article><article><h3>Chat familial</h3><p>Messages, réponses et réactions.</p></article></div><p class="notice">Ces espaces ne sont pas encore reliés aux données familiales.</p></section>
-<section class="panel" id="settings" hidden><h2>Paramètres</h2><label for="contrast">Affichage</label><select id="contrast"><option value="soft">Rouge et blanc</option><option value="white">Fond blanc</option></select><p class="muted">Ce réglage d’affichage s’applique à la session de navigation actuelle.</p></section>
+<section class="panel" id="settings" hidden><h2>Paramètres</h2><label for="contrast">Affichage</label><select id="contrast"><option value="soft">Rouge et blanc</option><option value="white">Fond blanc</option></select><p class="muted">Ce réglage d’affichage est enregistré sur cet appareil.</p></section>
 </main><script>
 const pages=['home','account','projects','family','settings'];
 function show(page){if(!pages.includes(page))return;pages.forEach(id=>document.getElementById(id).hidden=id!==page);document.querySelectorAll('[data-page]').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});}
 document.querySelectorAll('[data-page],[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page||b.dataset.go)));
-document.getElementById('contrast').addEventListener('change',e=>document.body.style.background=e.target.value==='white'?'#ffffff':'#fff5f5');
+const contrast=document.getElementById('contrast');
+function applyTheme(){document.body.style.background=contrast.value==='white'?'#ffffff':'#fff5f5';}
+try{const saved=localStorage.getItem('motamii-display-theme');if(saved==='white'||saved==='soft')contrast.value=saved;}catch(e){}
+applyTheme();
+contrast.addEventListener('change',()=>{applyTheme();try{localStorage.setItem('motamii-display-theme',contrast.value);}catch(e){}});
 </script></body></html>
