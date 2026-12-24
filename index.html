@@ -254,19 +254,30 @@ const notificationPreferences={a:true,b:true};
 const notificationCategories={invitations:'Invitations',requests:'Demandes',members:'Membres',permissions:'Autorisations',family:'Famille'};
 const categoryPreferences={a:{},b:{}};
 Object.keys(categoryPreferences).forEach(f=>Object.keys(notificationCategories).forEach(c=>categoryPreferences[f][c]=true));
+const notificationStorageKey='motamii-family-notification-preferences-v1';
+try{
+ const saved=JSON.parse(localStorage.getItem(notificationStorageKey)||'{}');
+ Object.keys(notificationPreferences).forEach(f=>{
+  if(typeof saved.enabled?.[f]==='boolean')notificationPreferences[f]=saved.enabled[f];
+  Object.keys(notificationCategories).forEach(c=>{if(typeof saved.categories?.[f]?.[c]==='boolean')categoryPreferences[f][c]=saved.categories[f][c];});
+ });
+}catch(e){}
+function saveNotificationPreferences(){
+ try{localStorage.setItem(notificationStorageKey,JSON.stringify({enabled:notificationPreferences,categories:categoryPreferences}));}catch(e){}
+}
 const categoryArea=document.getElementById('notification-categories');
 Object.entries(notificationCategories).forEach(([key,name])=>{
  const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.dataset.category=key;
- input.addEventListener('change',()=>{categoryPreferences[familySelect.value][key]=input.checked;});
+ input.addEventListener('change',()=>{categoryPreferences[familySelect.value][key]=input.checked;saveNotificationPreferences();});
  label.append(input,document.createTextNode(' '+name));categoryArea.appendChild(label);
 });
 document.getElementById('reset-notification-categories').addEventListener('click',()=>{
- Object.keys(notificationCategories).forEach(key=>categoryPreferences[familySelect.value][key]=true);
+ Object.keys(notificationCategories).forEach(key=>categoryPreferences[familySelect.value][key]=true);saveNotificationPreferences();
  renderNotificationPreference();
 });
 const notificationToggle=document.getElementById("family-notifications-enabled");
 function renderNotificationPreference(){const enabled=notificationPreferences[familySelect.value];notificationToggle.checked=enabled;document.getElementById("reset-notification-categories").disabled=!enabled;categoryArea.querySelectorAll("input").forEach(input=>{input.checked=categoryPreferences[familySelect.value][input.dataset.category];input.disabled=!enabled;});document.getElementById("notification-pref-status").textContent=enabled?"Nouvelles notifications activées.":"Nouvelles notifications en sourdine. L’historique reste disponible.";} 
-notificationToggle.addEventListener("change",()=>{notificationPreferences[familySelect.value]=notificationToggle.checked;renderNotificationPreference();});
+notificationToggle.addEventListener("change",()=>{notificationPreferences[familySelect.value]=notificationToggle.checked;saveNotificationPreferences();renderNotificationPreference();});
 familySelect.addEventListener("change",renderNotificationPreference);renderNotificationPreference();
 function renderHistory(){
  const list=document.getElementById('family-history');list.replaceChildren();
