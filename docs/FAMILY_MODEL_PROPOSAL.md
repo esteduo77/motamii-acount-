@@ -180,3 +180,7 @@ Proposition à préciser : notifications de nouveaux messages, signalement, règ
 ## 16. Historique du chat familial : décision validée
 
 Les nouveaux membres actifs peuvent consulter les messages antérieurs à leur arrivée dans le chat de leur famille. Aucun accès aux autres familles. L'accès est révoqué au départ.
+
+## 17. Modification et suppression des messages : décision validée
+
+Chaque membre actif peut modifier ou supprimer ses propres messages dans le chat familial. Les modalités d'affichage et de conservation éventuelle des traces restent à définir avant mise en service. Les droits doivent être vérifiés côté serveur.
