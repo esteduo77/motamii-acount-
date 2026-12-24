@@ -170,3 +170,9 @@ Le responsable crée son propre compte, demande le rattachement à l'enfant, pui
 ## 14. Vérification manuelle initiale : décision validée
 
 La première version étudiera et mettra en place un parcours de vérification manuelle réservé aux personnes habilitées, avant toute automatisation. Une demande reste en attente jusqu'à son examen et sa validation ou son refus. Le demandeur est informé du résultat. Aucun pouvoir parental n'est activé avant validation de l'autorité parentale. Définir les critères, les personnes habilitées, les justificatifs strictement nécessaires et leur durée de conservation avant mise en service. Ne pas conserver inutilement de documents d'identité.
+
+## 15. Chat familial : nouvelle fonctionnalité demandée
+
+Prévoir un chat privé distinct pour chaque famille dans Motamii Account. Les membres actifs peuvent participer ; un compte membre de plusieurs familles dispose de conversations séparées. Le départ d'une famille révoque immédiatement l'accès à son chat, sans affecter les autres familles. Aucun accès automatique aux messages privés ou contenus des autres applications.
+
+Proposition à préciser : notifications de nouveaux messages, signalement, règles de modération, visibilité de l'historique pour les nouveaux membres, durée de conservation et règles adaptées aux mineurs. Définir les droits d'accès côté serveur avant toute mise en service. Aucun déploiement ni changement de base de production dans cette étape.
