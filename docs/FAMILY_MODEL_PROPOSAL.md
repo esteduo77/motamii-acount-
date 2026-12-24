@@ -176,3 +176,7 @@ La première version étudiera et mettra en place un parcours de vérification m
 Prévoir un chat privé distinct pour chaque famille dans Motamii Account. Les membres actifs peuvent participer ; un compte membre de plusieurs familles dispose de conversations séparées. Le départ d'une famille révoque immédiatement l'accès à son chat, sans affecter les autres familles. Aucun accès automatique aux messages privés ou contenus des autres applications.
 
 Proposition à préciser : notifications de nouveaux messages, signalement, règles de modération, visibilité de l'historique pour les nouveaux membres, durée de conservation et règles adaptées aux mineurs. Définir les droits d'accès côté serveur avant toute mise en service. Aucun déploiement ni changement de base de production dans cette étape.
+
+## 16. Historique du chat familial : décision validée
+
+Les nouveaux membres actifs peuvent consulter les messages antérieurs à leur arrivée dans le chat de leur famille. Aucun accès aux autres familles. L'accès est révoqué au départ.
