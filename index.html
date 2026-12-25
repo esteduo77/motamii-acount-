@@ -391,7 +391,7 @@ function renderNotifications(){
  list.replaceChildren();const unread=items.filter(n=>!n.read).length;document.getElementById('unread-count').textContent='Notifications non lues : '+unread;document.getElementById('read-all').disabled=unread===0;
  if(!visible.length){const li=document.createElement('li');li.textContent='Aucune notification correspondante.';list.appendChild(li);}
  const pages=Math.max(1,Math.ceil(visible.length/notificationPageSize));notificationPage=Math.min(notificationPage,pages-1);
- document.getElementById("notification-page").textContent="Page "+(notificationPage+1)+" / "+pages+" · "+visible.length+" notification(s)";
+ document.getElementById("notification-page").textContent="Page "+(notificationPage+1)+" / "+pages+" · "+visible.length+" notification(s) · "+visible.filter(n=>!n.read).length+" non lue(s) dans la sélection";
  document.getElementById("notification-prev").disabled=notificationPage===0;document.getElementById("notification-next").disabled=notificationPage>=pages-1;
  visible.slice(notificationPage*notificationPageSize,(notificationPage+1)*notificationPageSize).forEach(n=>{
   const li=document.createElement('li');li.className='bubble';
