@@ -397,7 +397,7 @@ function renderNotifications(){
   const li=document.createElement('li');li.className='bubble';
   const label=document.createElement('p');label.textContent=(n.read?'Lu : ':'Nouveau : ')+n.event;li.appendChild(label);
  const date=document.createElement('p');date.className='muted';date.textContent=Number.isFinite(n.date)&&!Number.isNaN(new Date(n.date).getTime())?new Date(n.date).toLocaleString('fr-FR'):'Date non renseignée';li.appendChild(date);
-  if(!n.read){const button=document.createElement('button');button.type='button';button.textContent='Marquer comme lu';button.onclick=()=>{n.read=true;saveFamilyNotifications();renderNotifications();};li.appendChild(button);}
+  {const button=document.createElement('button');button.type='button';button.textContent=n.read?'Marquer comme non lue':'Marquer comme lue';button.onclick=()=>{n.read=!n.read;saveFamilyNotifications();renderNotifications();};li.appendChild(button);}
   const remove=document.createElement('button');remove.type='button';remove.textContent='Supprimer';remove.onclick=()=>{if(!confirm('Supprimer cette notification ?'))return;familyNotifications[family]=familyNotifications[family].filter(item=>item!==n);saveFamilyNotifications();renderNotifications();};li.appendChild(remove);
   list.appendChild(li);
  });
