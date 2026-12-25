@@ -308,7 +308,15 @@ function renderHistory(){
  const list=document.getElementById('family-history');list.replaceChildren();
  const events=filteredHistory();
  if(!events.length){const li=document.createElement('li');li.textContent='Aucun événement correspondant.';list.appendChild(li);return;}
- events.forEach(event=>{const li=document.createElement('li');li.textContent=typeof event==='string'?event:event.text;list.appendChild(li);});
+ events.forEach(event=>{
+ const li=document.createElement('li'),details=document.createElement('details'),summary=document.createElement('summary');
+ const legacy=typeof event==='string', category=legacy?'legacy':event.category;
+ summary.textContent=legacy?event:event.text;details.appendChild(summary);
+ const family=document.createElement('p');family.textContent='Famille : '+familySelect.options[familySelect.selectedIndex].textContent;details.appendChild(family);
+ const type=document.createElement('p');type.textContent='Catégorie : '+(legacy?'Anciens événements':(notificationCategories[category]||category||'Non renseignée'));details.appendChild(type);
+ const date=document.createElement('p');date.textContent='Date : '+(!legacy&&Number.isFinite(event.date)&&!Number.isNaN(new Date(event.date).getTime())?new Date(event.date).toLocaleString('fr-FR'):'Non renseignée');details.appendChild(date);
+ li.appendChild(details);list.appendChild(li);
+ });
 }
 document.getElementById('export-history').addEventListener('click',()=>{
  const events=filteredHistory(),status=document.getElementById('export-history-status');
